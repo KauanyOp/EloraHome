@@ -57,7 +57,7 @@ class OrderController extends Controller
         $order = DB::transaction(function () use ($validated, $request) {
             $order = Order::create([
                 'user_id' => $request->user()->id,
-                'status' => 'pendente',
+                'status' => 'confirmado',
                 'total' => 0,
                 ...collect($validated)->except('items')->all(),
             ]);
@@ -128,7 +128,7 @@ class OrderController extends Controller
             'status' => [
                 'required',
                 'string',
-                Rule::in(['pendente', 'confirmado', 'enviado', 'entregue', 'cancelado']),
+                Rule::in(['pendente', 'confirmado', 'preparacao', 'enviado', 'entregue', 'cancelado']),
             ],
         ]);
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class ApiAuthController extends Controller
@@ -17,16 +18,19 @@ class ApiAuthController extends Controller
             'password' => ['required', 'string', 'min:8'],
             'phone' => ['required', 'string', 'max:20'],
             'birth_date' => ['required', 'date', 'before:today'],
-            'cep' => ['required', 'string', 'max:9'],
-            'street' => ['required', 'string', 'max:255'],
+            'cep' => ['nullable', 'string', 'max:9'],
+            'street' => ['nullable', 'string', 'max:255'],
             'number' => ['nullable', 'string', 'max:20'],
             'complement' => ['nullable', 'string', 'max:255'],
             'neighborhood' => ['nullable', 'string', 'max:255'],
-            'city' => ['required', 'string', 'max:255'],
-            'state' => ['required', 'string', 'size:2'],
+            'city' => ['nullable', 'string', 'max:255'],
+            'state' => ['nullable', 'string', 'size:2'],
         ]);
 
-        $user = User::create($validated);
+        $user = User::create([
+            ...$validated,
+            'is_admin' => false,
+        ]);
 
         return $this->tokenResponse($user, 201);
     }
@@ -52,6 +56,33 @@ class ApiAuthController extends Controller
     public function me(Request $request)
     {
         return response()->json($request->user());
+    }
+
+    public function updateMe(Request $request)
+    {
+        $user = $request->user();
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($user->id),
+            ],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'birth_date' => ['nullable', 'date', 'before:today'],
+            'cep' => ['nullable', 'string', 'max:9'],
+            'street' => ['nullable', 'string', 'max:255'],
+            'number' => ['nullable', 'string', 'max:20'],
+            'complement' => ['nullable', 'string', 'max:255'],
+            'neighborhood' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:255'],
+            'state' => ['nullable', 'string', 'size:2'],
+        ]);
+
+        $user->fill($validated)->save();
+
+        return response()->json($user->refresh());
     }
 
     public function logout(Request $request)

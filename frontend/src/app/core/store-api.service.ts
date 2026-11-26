@@ -37,26 +37,16 @@ export class StoreApiService {
     return this.http.get<ApiCategory[]>(`${this.baseUrl}/categories`);
   }
 
+  createCategory(category: Pick<ApiCategory, 'name'> & Partial<Pick<ApiCategory, 'description' | 'status'>>): Observable<ApiCategory> {
+    return this.http.post<ApiCategory>(`${this.baseUrl}/categories`, category);
+  }
+
   listUsers(): Observable<ApiUser[]> {
     return this.http.get<ApiUser[]>(`${this.baseUrl}/users`);
   }
 
-  createUser(user: {
-    name: string;
-    email: string;
-    password: string;
-    phone: string;
-    is_admin: boolean;
-  }): Observable<ApiUser> {
-    return this.http.post<ApiUser>(`${this.baseUrl}/users`, user);
-  }
-
-  updateUser(id: number, user: Partial<ApiUser>): Observable<ApiUser> {
-    return this.http.patch<ApiUser>(`${this.baseUrl}/users/${id}`, user);
-  }
-
-  deleteUser(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/users/${id}`);
+  updateUserStatus(id: number, is_active: boolean): Observable<ApiUser> {
+    return this.http.patch<ApiUser>(`${this.baseUrl}/users/${id}`, { is_active });
   }
 
   listOrders(): Observable<ApiOrder[]> {
@@ -65,6 +55,10 @@ export class StoreApiService {
 
   listMyOrders(): Observable<ApiOrder[]> {
     return this.http.get<ApiOrder[]>(`${this.baseUrl}/orders/mine`);
+  }
+
+  getOrder(id: number): Observable<ApiOrder> {
+    return this.http.get<ApiOrder>(`${this.baseUrl}/orders/${id}`);
   }
 
   getCart(): Observable<ApiCart> {

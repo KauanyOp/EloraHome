@@ -83,12 +83,24 @@
                   <input type="text" inputmode="numeric" autocomplete="off" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" maxlength="5" required>
                 </label>
               </div>
-            } @else if (carrinho.sincronizando()) {
-              <section class="checkout-vazio" aria-live="polite">
-                <p>Carregando carrinho...</p>
-              </section>
             } @else {
-              <p class="aviso-pagamento">Pagamento por Pix demonstrativo. Nenhuma cobrança será realizada.</p>
+              <div class="pix-demonstracao">
+                <svg class="pix-demo-qr" viewBox="0 0 120 120" role="img" aria-label="Imagem ilustrativa de um QR Code fictício">
+                  <rect width="120" height="120" fill="#fff" />
+                  <g fill="#344e41">
+                    <path d="M10 10h50v50H10zM70 10h40v40H70zM10 70h40v40H10z" />
+                    <path fill="#fff" d="M20 20h30v30H20zM80 20h20v20H80zM20 80h10v10H20z" />
+                    <path d="M30 30h10v10H30zM90 30h10v10H90zM20 90h20v10H20z" />
+                    <path d="M70 60h10v10H70zM90 60h10v10H90zM60 80h10v10H60zM80 80h10v10H80zM100 80h10v10h-10zM60 100h10v10H60zM80 100h10v10H80zM100 100h10v10h-10z" />
+                  </g>
+                  <rect x="42" y="46" width="36" height="24" rx="3" fill="#fff" />
+                  <text x="60" y="62" fill="#344e41" font-size="9" font-weight="700" text-anchor="middle">DEMO</text>
+                </svg>
+                <div>
+                  <strong>Pix demonstrativo</strong>
+                  <p>QR fictício e não escaneável. Nenhuma cobrança será realizada.</p>
+                </div>
+              </div>
             }
             <p class="aviso-pagamento">Checkout demonstrativo: os dados do cartão não são enviados nem armazenados.</p>
           </section>

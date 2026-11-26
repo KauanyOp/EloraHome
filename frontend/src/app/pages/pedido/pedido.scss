@@ -66,7 +66,7 @@
 
 .linha-etapas {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -108,6 +108,17 @@
 .linha-etapas li.concluida {
   color: #344e41;
   font-weight: 600;
+}
+
+.linha-etapas li.atual {
+  color: #344e41;
+  font-weight: 700;
+}
+
+.linha-etapas li.atual .etapa-marcador {
+  border-color: #344e41;
+  background: #344e41;
+  color: #fff;
 }
 
 .linha-etapas li.concluida .etapa-marcador {

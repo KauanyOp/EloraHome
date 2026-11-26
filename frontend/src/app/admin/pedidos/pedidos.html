@@ -3,7 +3,6 @@
     <p>ELORA HOME · OPERAÇÃO</p>
     <h1>Pedidos</h1>
   </div>
-  <span class="avatar-admin" aria-label="Administrador">E</span>
 </header>
 
 <section class="pedidos-admin-card">
@@ -44,14 +43,15 @@
             <td>{{ formatarPreco(pedido.total) }}</td>
             <td>{{ pedido.itens }}</td>
             <td>
-              <span [class]="'status-pedido ' + pedido.status.toLocaleLowerCase('pt-BR').replace(' ', '-')">
+              <span [class]="'status-pedido status-' + classeStatus(pedido.status)">
                 {{ pedido.status }}
               </span>
             </td>
             <td class="acoes-pedido">
               <button type="button" [attr.aria-label]="'Ver pedido ' + pedido.codigo" (click)="verPedido(pedido)">⌕</button>
               <select [value]="pedido.status" [attr.aria-label]="'Alterar status do pedido ' + pedido.codigo" (change)="alterarStatus(pedido.id, $event)">
-                <option value="Aguardando">Aguardando</option>
+                <option value="Confirmado">Confirmado</option>
+                <option value="Em preparação">Em preparação</option>
                 <option value="Em trânsito">Em trânsito</option>
                 <option value="Entregue">Entregue</option>
                 <option value="Cancelado">Cancelado</option>

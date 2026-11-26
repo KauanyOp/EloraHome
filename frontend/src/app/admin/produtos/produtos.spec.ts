@@ -9,6 +9,7 @@ describe('Produtos', () => {
   let fixture: ComponentFixture<Produtos>;
   let createPayload: Omit<ApiProduct, 'id' | 'category'> | undefined;
   let updateCall: { id: number; payload: Partial<Omit<ApiProduct, 'id' | 'category'>> } | undefined;
+  let categoryPayload: { name: string; description: string | null; status: boolean } | undefined;
 
   beforeEach(async () => {
     const category: ApiCategory = {
@@ -30,6 +31,7 @@ describe('Produtos', () => {
     };
     createPayload = undefined;
     updateCall = undefined;
+    categoryPayload = undefined;
 
     await TestBed.configureTestingModule({
       imports: [Produtos],
@@ -38,6 +40,10 @@ describe('Produtos', () => {
         useValue: {
           listAdminProducts: () => of([]),
           listCategories: () => of([category]),
+          createCategory: (payload: { name: string; description: string | null; status: boolean }) => {
+            categoryPayload = payload;
+            return of({ id: 8, ...payload });
+          },
           createProduct: (payload: Omit<ApiProduct, 'id' | 'category'>) => {
             createPayload = payload;
             return of(savedProduct);
@@ -68,10 +74,12 @@ describe('Produtos', () => {
       categoriaId: 7,
       preco: 25,
       estoque: 3,
-      status: 'Ativo'
+      status: 'Ativo',
+      imagem: '/img/produtos/Almofadas.jpg'
     });
 
     expect(createPayload?.category_id).toBe(7);
+    expect(createPayload?.image).toBe('/img/produtos/Almofadas.jpg');
     expect(component.erro()).toBe('');
   });
 
@@ -93,11 +101,33 @@ describe('Produtos', () => {
       categoriaId: 7,
       preco: 30,
       estoque: 4,
-      status: 'Ativo'
+      status: 'Ativo',
+      imagem: '/img/produtos/Almofadas.jpg'
     });
 
     expect(updateCall?.id).toBe(12);
     expect(updateCall?.payload.category_id).toBe(7);
+    expect(updateCall?.payload.image).toBe('/img/produtos/Almofadas.jpg');
     expect(component.erro()).toBe('');
+  });
+
+  it('creates a category from the products screen and makes it available', () => {
+    component.novaCategoria();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const name = root.querySelector('#categoria-nome') as HTMLInputElement;
+    const description = root.querySelector('#categoria-descricao') as HTMLTextAreaElement;
+    name.value = 'Sala';
+    description.value = 'Itens para sala';
+    root.querySelector('.modal-categoria form')?.dispatchEvent(
+      new Event('submit', { cancelable: true, bubbles: true })
+    );
+    fixture.detectChanges();
+
+    expect(categoryPayload).toEqual({ name: 'Sala', description: 'Itens para sala', status: true });
+    expect(component.categorias().some((item) => item.name === 'Sala')).toBe(true);
+    expect(component.categoriaEditorAberto()).toBe(false);
+    expect(component.sucessoCategoria()).toContain('Sala');
   });
 });

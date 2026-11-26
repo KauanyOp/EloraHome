@@ -86,18 +86,50 @@
   text-align: center;
 }
 
+.admin-nav a img {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  object-fit: contain;
+}
+
 .admin-nav a:hover,
 .admin-nav a.ativo {
   background: #496352;
   color: #fff;
 }
 
-.voltar-loja {
+.admin-footer {
+  display: grid;
+  gap: 3px;
   margin-top: auto;
-  padding: 11px 10px;
+}
+
+.voltar-loja,
+.botao-sair {
+  display: block;
+  min-height: 34px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
   color: #c8d3c9;
+  font: inherit;
   font-size: 9px;
   text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.voltar-loja:hover,
+.botao-sair:hover {
+  background: #496352;
+  color: #fff;
+}
+
+.botao-sair {
+  color: #fff;
 }
 
 .admin-content {
@@ -136,8 +168,10 @@
     display: none;
   }
 
-  .voltar-loja {
-    display: none;
+  .admin-footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgb(255 255 255 / 15%);
   }
 
   .admin-content {

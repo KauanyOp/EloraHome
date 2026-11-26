@@ -24,18 +24,6 @@
   font-weight: 600;
 }
 
-.avatar-admin {
-  display: grid;
-  width: 25px;
-  height: 25px;
-  place-items: center;
-  border-radius: 50%;
-  background: #dce5dc;
-  color: #344e41;
-  font-size: 10px;
-  font-weight: 600;
-}
-
 .metricas-dashboard {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

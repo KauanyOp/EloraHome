@@ -1,4 +1,4 @@
-<header class="cabecalho" [class.header-checkout]="checkoutHeader">
+<header class="cabecalho" [class.header-checkout]="checkoutHeader()">
 
   <a class="brand-link" routerLink="/" aria-label="Elora Home - início">
     <img src="/img/logo-verde-escuro.svg" class="logo" alt="">
@@ -8,7 +8,6 @@
   <nav class="menu">
     <a routerLink="/produtos" [queryParams]="{ categoria: 'organizacao' }">Organização</a>
     <a routerLink="/produtos" [queryParams]="{ categoria: 'decoracao' }">Decoração</a>
-    <a routerLink="/pedido">Acompanhar pedido</a>
     <label class="menu-select">
       <select aria-label="Selecionar cômodo" (change)="selecionarComodo($event)">
         <option value="" selected>Cômodos</option>
@@ -59,8 +58,8 @@
         <span class="cart-count">{{ carrinho.quantidade() }}</span>
       }
     </button>
-    @if (auth.user()) {
-      <a class="icon-button" routerLink="/pedido" aria-label="Minha conta" title="Minha conta">
+    @if (auth.token()) {
+      <a class="icon-button" routerLink="/perfil" aria-label="Meu perfil" title="Meu perfil">
         <img src="/icons/user.svg" alt="">
       </a>
     } @else {

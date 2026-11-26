@@ -25,20 +25,165 @@
   font-weight: 600;
 }
 
+.acoes-catalogo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.botao-nova-categoria,
 .botao-novo-produto {
   min-height: 32px;
   padding: 0 12px;
-  border: 0;
   border-radius: 4px;
-  background: #344e41;
-  color: #fff;
   font: inherit;
   font-size: 9px;
   cursor: pointer;
 }
 
+.botao-nova-categoria {
+  border: 1px solid #dfe3dd;
+  background: #fff;
+  color: #344e41;
+}
+
+.botao-nova-categoria:hover {
+  background: #f2f5f1;
+}
+
+.botao-novo-produto {
+  border: 0;
+  background: #344e41;
+  color: #fff;
+}
+
 .botao-novo-produto:hover {
   background: #526b5c;
+}
+
+.sucesso-categoria {
+  margin: 0;
+  padding: 10px 12px;
+  color: #286344;
+  font-size: 9px;
+}
+
+.modal-camada {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  padding: 18px;
+  place-items: center;
+}
+
+.modal-fundo {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(25 34 29 / 46%);
+}
+
+.modal-categoria {
+  position: relative;
+  width: min(100%, 430px);
+  padding: 22px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 15px 40px rgb(0 0 0 / 18%);
+  box-sizing: border-box;
+}
+
+.modal-categoria > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-categoria header p {
+  margin: 0 0 5px;
+  color: #788477;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.modal-categoria header h2 {
+  margin: 0;
+  color: #344e41;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modal-categoria form,
+.modal-categoria label {
+  display: grid;
+}
+
+.modal-categoria form {
+  gap: 13px;
+}
+
+.modal-categoria label {
+  gap: 6px;
+}
+
+.modal-categoria label span {
+  color: #5e665d;
+  font-size: 9px;
+}
+
+.modal-categoria input,
+.modal-categoria textarea {
+  width: 100%;
+  min-height: 35px;
+  padding: 8px 9px;
+  border: 1px solid #dfe3dd;
+  border-radius: 4px;
+  background: #fff;
+  color: #344e41;
+  font: inherit;
+  font-size: 10px;
+  box-sizing: border-box;
+}
+
+.erro-categoria {
+  margin: 0;
+  color: #a33a32;
+  font-size: 10px;
+}
+
+.modal-categoria footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 6px;
+}
+
+.modal-categoria footer button {
+  min-height: 36px;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.modal-categoria .botao-cancelar {
+  border: 1px solid #dfe3dd;
+  background: #fff;
+  color: #526056;
+}
+
+.modal-categoria .botao-salvar {
+  border: 0;
+  background: #344e41;
+  color: #fff;
+}
+
+.modal-categoria .botao-salvar:disabled {
+  background: #9da99c;
+  cursor: not-allowed;
 }
 
 .produtos-admin-card {
@@ -159,6 +304,7 @@
 @media (max-width: 560px) {
   .admin-page-header {
     align-items: flex-start;
+    flex-direction: column;
   }
 
   .tabela-admin {

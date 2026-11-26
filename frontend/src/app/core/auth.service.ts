@@ -19,6 +19,11 @@ export interface CadastroPayload {
   state: string;
 }
 
+export type ProfileUpdatePayload = Pick<
+  ApiUser,
+  'name' | 'email' | 'phone' | 'birth_date' | 'cep' | 'street' | 'number' | 'complement' | 'neighborhood' | 'city' | 'state'
+>;
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
@@ -38,6 +43,11 @@ export class AuthService {
   register(payload: CadastroPayload): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.baseUrl}/auth/register`, payload)
       .pipe(tap((response) => this.setSession(response)));
+  }
+
+  updateProfile(payload: ProfileUpdatePayload): Observable<ApiUser> {
+    return this.http.patch<ApiUser>(`${this.baseUrl}/auth/me`, payload)
+      .pipe(tap((user) => this.user.set(user)));
   }
 
   restoreSession(): void {

@@ -1,5 +1,7 @@
 import { Component, HostBinding, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { CarrinhoService } from '../carrinho/carrinho.service';
 import { AuthService } from '../../core/auth.service';
 
@@ -15,14 +17,17 @@ export class Header {
   readonly buscaAberta = signal(false);
   readonly termoBusca = signal('');
   private readonly router = inject(Router);
+  readonly checkoutHeader = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event) => this.isCheckoutPath(event.urlAfterRedirects))
+    ),
+    { initialValue: this.isCheckoutPath(this.router.url) }
+  );
 
   @HostBinding('class.checkout-header-host')
   get checkoutHeaderHost(): boolean {
-    return ['/checkout', '/pedido'].includes(this.router.url.split('?')[0]);
-  }
-
-  get checkoutHeader(): boolean {
-    return this.checkoutHeaderHost;
+    return this.checkoutHeader();
   }
 
   alternarBusca(): void {
@@ -51,5 +56,10 @@ export class Header {
       void this.router.navigate(['/produtos'], { queryParams: { comodo } });
       select.value = '';
     }
+  }
+
+  private isCheckoutPath(url: string): boolean {
+    const path = url.split('?')[0];
+    return path === '/checkout' || path === '/pedido' || path.startsWith('/pedido/');
   }
 }

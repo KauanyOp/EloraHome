@@ -10,6 +10,7 @@ import { Produto } from './pages/produto/produto';
 import { Login } from './pages/login/login';
 import { Cadastro } from './pages/cadastro/cadastro';
 import { CadastroEndereco } from './pages/cadastro-endereco/cadastro-endereco';
+import { Perfil } from './pages/perfil/perfil';
 import { Checkout } from './pages/checkout/checkout';
 import { Pedido } from './pages/pedido/pedido';
 
@@ -19,6 +20,7 @@ import { Dashboard } from './admin/dashboard/dashboard';
 import { Produtos as AdminProdutos } from './admin/produtos/produtos';
 import { Pedidos } from './admin/pedidos/pedidos';
 import { Usuarios } from './admin/usuarios/usuarios';
+import { authGuard } from './core/auth.guard';
 import { adminGuard } from './core/admin.guard';
 
 export const routes: Routes = [
@@ -32,8 +34,10 @@ export const routes: Routes = [
       { path: 'produto/:id', component: Produto },
       { path: 'carrinho', component: Carrinho },
       { path: 'checkout', component: Checkout },
+      { path: 'perfil', component: Perfil, canActivate: [authGuard] },
       { path: 'confirmacao', redirectTo: 'checkout', pathMatch: 'full' },
-      { path: 'pedido', component: Pedido }
+      { path: 'pedido/:id', component: Pedido, canActivate: [authGuard] },
+      { path: 'pedido', component: Pedido, canActivate: [authGuard] }
     ]
   },
 
@@ -43,6 +47,7 @@ export const routes: Routes = [
     children: [
       { path: 'login', component: Login },
       { path: 'cadastro', component: Cadastro },
+      { path: 'cadastro-admin', component: Cadastro, data: { adminRegistration: true } },
       { path: 'cadastro-endereco', component: CadastroEndereco }
     ]
   },

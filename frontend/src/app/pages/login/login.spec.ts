@@ -21,9 +21,9 @@ describe('Login', () => {
     expect(component).toBeTruthy();
   });
 
-  it('links to the administrative dashboard', () => {
+  it('links to administrative registration', () => {
     const link = fixture.nativeElement.querySelector('.login-voltar') as HTMLAnchorElement;
     expect(link.textContent).toContain('Acesso administrativo');
-    expect(link.getAttribute('href')).toBe('/admin/dashboard');
+    expect(link.getAttribute('href')).toBe('/cadastro-admin');
   });
 });

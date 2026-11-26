@@ -3,12 +3,18 @@
     <p>ELORA HOME · CATÁLOGO</p>
     <h1>Produtos</h1>
   </div>
-  <button class="botao-novo-produto" type="button" (click)="novoProduto()">+ Novo produto</button>
+  <div class="acoes-catalogo">
+    <button class="botao-nova-categoria" type="button" (click)="novaCategoria()">+ Nova categoria</button>
+    <button class="botao-novo-produto" type="button" (click)="novoProduto()">+ Novo produto</button>
+  </div>
 </header>
 
 <section class="produtos-admin-card">
   @if (erro()) {
     <p role="alert">{{ erro() }}</p>
+  }
+  @if (sucessoCategoria()) {
+    <p class="sucesso-categoria" role="status">{{ sucessoCategoria() }}</p>
   }
   <div class="produtos-admin-filtros">
     <label class="busca-produtos">
@@ -60,4 +66,38 @@
     (salvo)="salvarProduto($event)"
     (cancelar)="editorAberto.set(false)"
   ></app-editar-produto>
+}
+
+@if (categoriaEditorAberto()) {
+  <div class="modal-camada">
+    <button class="modal-fundo" type="button" aria-label="Fechar cadastro de categoria" (click)="categoriaEditorAberto.set(false)"></button>
+    <section class="modal-categoria" role="dialog" aria-modal="true" aria-labelledby="modal-categoria-titulo">
+      <header>
+        <div>
+          <p>CATÁLOGO ELORA</p>
+          <h2 id="modal-categoria-titulo">Nova categoria</h2>
+        </div>
+        <button class="fechar-modal" type="button" aria-label="Fechar" (click)="categoriaEditorAberto.set(false)">×</button>
+      </header>
+
+      <form (submit)="cadastrarCategoria($event)">
+        <label for="categoria-nome"><span>Nome da categoria</span></label>
+        <input id="categoria-nome" name="name" type="text" maxlength="255" placeholder="Ex.: Sala de estar" required>
+
+        <label for="categoria-descricao"><span>Descrição (opcional)</span></label>
+        <textarea id="categoria-descricao" name="description" rows="3" placeholder="Descreva a categoria"></textarea>
+
+        @if (erroCategoria()) {
+          <p class="erro-categoria" role="alert">{{ erroCategoria() }}</p>
+        }
+
+        <footer>
+          <button class="botao-cancelar" type="button" (click)="categoriaEditorAberto.set(false)">Cancelar</button>
+          <button class="botao-salvar" type="submit" [disabled]="salvandoCategoria()">
+            {{ salvandoCategoria() ? 'Salvando...' : 'Cadastrar categoria' }}
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
 }

@@ -1,0 +1,285 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 126px 20px 56px;
+  background: #fff9f3;
+  box-sizing: border-box;
+}
+
+.pagina-perfil {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  color: #344e41;
+}
+
+.perfil-cabecalho {
+  position: relative;
+  margin-bottom: 24px;
+  padding-right: 54px;
+}
+
+.perfil-cabecalho p {
+  margin: 0 0 8px;
+  color: #788477;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.perfil-cabecalho h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.perfil-cabecalho span {
+  display: block;
+  margin-top: 8px;
+  color: #70776e;
+}
+
+.botao-sair {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #f0c9c6;
+  border-radius: 50%;
+  background: #fff;
+  color: #b42318;
+  cursor: pointer;
+}
+
+.botao-sair:hover {
+  background: #fff1f0;
+}
+
+.botao-sair svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.perfil-card,
+.pedidos-card {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid #e4ded5;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgb(52 78 65 / 5%);
+}
+
+.perfil-card h2,
+.pedidos-card h2 {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+.perfil-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.perfil-formulario label {
+  align-self: end;
+  color: #60675e;
+  font-size: 13px;
+}
+
+.perfil-formulario input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid #d9ded4;
+  border-radius: 4px;
+  outline-color: #526b5c;
+  color: #344e41;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.perfil-formulario input[readonly] {
+  background: #f5f4f0;
+  color: #73786f;
+}
+
+.perfil-formulario small,
+.perfil-endereco,
+.perfil-formulario button,
+.perfil-erro,
+.perfil-sucesso {
+  grid-column: 1 / -1;
+}
+
+.perfil-formulario small {
+  margin-top: -5px;
+  color: #747a72;
+}
+
+.perfil-endereco {
+  margin-top: 8px;
+  border-top: 1px solid #eeeae4;
+  border-bottom: 1px solid #eeeae4;
+}
+
+.perfil-endereco summary {
+  padding: 12px 0;
+  color: #526b5c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.perfil-endereco-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  padding-bottom: 16px;
+}
+
+.perfil-endereco-campos label {
+  grid-column: span 1;
+}
+
+.perfil-endereco-campos input {
+  grid-column: span 1;
+}
+
+.perfil-formulario button {
+  min-height: 42px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: #344e41;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.perfil-formulario button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.perfil-erro {
+  margin: 8px 0;
+  color: #a33a32;
+}
+
+.perfil-sucesso {
+  margin: 8px 0;
+  color: #286344;
+}
+
+.perfil-mensagem {
+  color: #70776e;
+}
+
+.lista-pedidos {
+  display: grid;
+  gap: 14px;
+}
+
+.pedido-card {
+  padding: 18px;
+  border: 1px solid #e4ded5;
+  border-radius: 6px;
+}
+
+.pedido-card > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pedido-card h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.pedido-card time {
+  color: #70776e;
+  font-size: 13px;
+}
+
+.status-pedido {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #edf0e9;
+  color: #526b5c;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status-enviado {
+  background: #e8eef5;
+  color: #365b7b;
+}
+
+.status-entregue {
+  background: #e7f2eb;
+  color: #286344;
+}
+
+.status-cancelado {
+  background: #f9e9e6;
+  color: #a33a32;
+}
+
+.pedido-card ul {
+  margin: 14px 0;
+  padding-left: 20px;
+  color: #60675e;
+}
+
+.pedido-total {
+  margin: 12px 0 0;
+  text-align: right;
+}
+
+.pedido-acompanhar {
+  display: inline-block;
+  margin-top: 12px;
+  color: #526b5c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pedidos-card > a {
+  color: #526b5c;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  :host {
+    padding: 110px 14px 36px;
+  }
+
+  .perfil-card,
+  .pedidos-card {
+    padding: 18px;
+  }
+
+  .perfil-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-endereco-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .pedido-card > header {
+    flex-direction: column;
+  }
+}

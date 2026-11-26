@@ -32,12 +32,14 @@ export class Dashboard {
           .reduce((total, order) => total + Number(order.total), 0);
         const activeProducts = products.filter((product) => product.status);
         const lowStock = activeProducts.filter((product) => product.stock <= 5).length;
-        const pendingOrders = orders.filter((order) => order.status === 'pendente').length;
+        const pendingOrders = orders.filter((order) =>
+          ['pendente', 'confirmado', 'preparacao', 'enviado'].includes(order.status)
+        ).length;
         const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
         this.metricas.set([
           { titulo: 'Vendas no mês', valor: currency.format(salesThisMonth), detalhe: 'Total de pedidos deste mês', icone: 'R$' },
-          { titulo: 'Pedidos', valor: String(orders.length), detalhe: `${pendingOrders} aguardando processamento`, icone: '↗' },
+          { titulo: 'Pedidos', valor: String(orders.length), detalhe: `${pendingOrders} em processamento`, icone: '↗' },
           { titulo: 'Produtos ativos', valor: String(activeProducts.length), detalhe: `${lowStock} com estoque baixo`, icone: '□' }
         ]);
         this.barras.set(this.salesByDay(orders, now));

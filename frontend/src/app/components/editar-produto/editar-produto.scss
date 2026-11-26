@@ -89,6 +89,23 @@
   box-sizing: border-box;
 }
 
+.previa-imagem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -5px;
+  color: #60675e;
+  font-size: 9px;
+}
+
+.previa-imagem img {
+  width: 52px;
+  height: 52px;
+  border: 1px solid #dfe3dd;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
 .campos-modal-grade {
   display: grid;
   grid-template-columns: 1fr 1fr;

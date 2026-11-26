@@ -11,30 +11,18 @@ const users = [
 describe('Usuarios', () => {
   let component: Usuarios;
   let fixture: ComponentFixture<Usuarios>;
+  let statusUpdate: { id: number; patch: Record<string, unknown> } | undefined;
 
   beforeEach(async () => {
+    statusUpdate = undefined;
     const api = {
       listUsers: () => of(users),
-      createUser: (user: { name: string; email: string; phone: string; password: string; is_admin: boolean }) => of({
-        ...users[0],
-        id: 3,
-        name: user.name,
-        email: user.email,
-        phone: user.phone,
-        is_admin: user.is_admin,
-        is_active: true
-      }),
-      updateUser: (id: number, patch: Record<string, unknown>) => {
-        const user = users.find((item) => item.id === id) ?? {
-          ...users[0],
-          id,
-          name: 'Joana Lima',
-          email: 'joana@example.com',
-          phone: '(11) 90000-0000'
-        };
+      updateUserStatus: (id: number, is_active: boolean) => {
+        const patch = { is_active };
+        statusUpdate = { id, patch };
+        const user = users.find((item) => item.id === id)!;
         return of({ ...user, ...patch });
       },
-      deleteUser: () => of(undefined)
     };
     await TestBed.configureTestingModule({
       imports: [Usuarios],
@@ -61,31 +49,20 @@ describe('Usuarios', () => {
     expect(component.usuariosFiltrados.every((usuario) => usuario.status === 'Inativo')).toBe(true);
   });
 
-  it('creates, edits, deactivates, and removes users through the API service', () => {
-    component.novoUsuario();
-    Object.assign(component.dados, {
-      nome: 'Joana Lima',
-      email: 'joana@example.com',
-      telefone: '(11) 90000-0000',
-      perfil: 'Cliente',
-      senha: 'senha-segura-123'
-    });
-    component.salvarUsuario();
+  it('changes status through a clearly labeled action and has no create or delete buttons', () => {
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('button[aria-label^="Excluir"]')).toBeNull();
+    expect(root.querySelector('.botao-novo-usuario')).toBeNull();
+    expect(root.querySelectorAll('.acoes-usuario button')).toHaveLength(0);
 
-    const novoUsuario = component.usuarios().find((usuario) => usuario.email === 'joana@example.com');
-    expect(novoUsuario).toBeTruthy();
-    expect(component.editorAberto()).toBe(false);
+    const deactivateButton = root.querySelector('button[aria-label="Desativar Ana Souza"]') as HTMLButtonElement;
+    expect(deactivateButton.textContent?.trim()).toBe('Desativar');
+    deactivateButton.click();
 
-    component.editarUsuario(novoUsuario!);
-    component.dados.nome = 'Joana Martins';
-    component.salvarUsuario();
-    expect(component.usuarios().find((usuario) => usuario.id === novoUsuario!.id)?.nome).toBe('Joana Martins');
-
-    const usuarioAtualizado = component.usuarios().find((usuario) => usuario.id === novoUsuario!.id)!;
-    component.alternarStatus(usuarioAtualizado);
-    expect(component.usuarios().find((usuario) => usuario.id === novoUsuario!.id)?.status).toBe('Inativo');
-
-    component.removerUsuario(novoUsuario!.id);
-    expect(component.usuarios().some((usuario) => usuario.id === novoUsuario!.id)).toBe(false);
+    expect(statusUpdate).toEqual({ id: 1, patch: { is_active: false } });
+    expect(component.usuarios().find((usuario) => usuario.id === 1)?.status).toBe('Inativo');
+    fixture.detectChanges();
+    expect(root.querySelector('button[aria-label="Ativar Ana Souza"]')?.textContent?.trim()).toBe('Ativar');
   });
 });

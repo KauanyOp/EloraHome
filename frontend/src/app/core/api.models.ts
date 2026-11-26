@@ -66,7 +66,7 @@ export interface ApiOrder {
   user?: ApiUser;
   items_count?: number;
   items?: ApiOrderItem[];
-  status: 'pendente' | 'confirmado' | 'enviado' | 'entregue' | 'cancelado';
+  status: 'pendente' | 'confirmado' | 'preparacao' | 'enviado' | 'entregue' | 'cancelado';
   total: string | number;
   created_at: string;
   shipping_name: string | null;

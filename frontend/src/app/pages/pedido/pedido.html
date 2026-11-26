@@ -1,6 +1,10 @@
 <br>
 <main class="pagina-pedido">
-  @if (pedido.atual(); as atual) {
+  @if (carregando()) {
+    <section class="pedido-vazio">
+      <p>Carregando pedido...</p>
+    </section>
+  } @else if (pedido.atual(); as atual) {
     <header class="pedido-cabecalho">
       <div>
         <p>PEDIDO {{ atual.codigo }}</p>
@@ -12,15 +16,24 @@
 
     <section class="pedido-andamento" aria-label="Etapas do pedido">
       <h2>Status do pedido</h2>
+      @if (erro()) {
+        <p role="alert">{{ erro() }}</p>
+      }
       <ol class="linha-etapas">
         @for (etapa of etapas; track etapa; let indice = $index) {
-          <li [class.concluida]="indice === 0" [class.proxima]="indice > 0">
-            <span class="etapa-marcador">{{ indice === 0 ? '✓' : indice + 1 }}</span>
+          <li [class.concluida]="etapaConcluida(indice)" [class.atual]="etapaAtiva(indice)">
+            <span class="etapa-marcador">{{ etapaConcluida(indice) ? '✓' : indice + 1 }}</span>
             <span>{{ etapa }}</span>
           </li>
         }
       </ol>
-      <p class="status-inicial">Seu pedido foi recebido. Você poderá acompanhar as próximas etapas por aqui.</p>
+      <p class="status-inicial">
+        @if (atual.status === 'cancelado') {
+          Este pedido foi cancelado.
+        } @else {
+          Status atual: {{ statusAtual }}.
+        }
+      </p>
     </section>
 
     <div class="pedido-colunas">

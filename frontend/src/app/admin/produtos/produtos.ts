@@ -18,8 +18,12 @@ export class Produtos {
   readonly categorias = signal<ApiCategory[]>([]);
   readonly busca = signal('');
   readonly erro = signal('');
+  readonly sucessoCategoria = signal('');
   readonly editorAberto = signal(false);
   readonly produtoEditando = signal<ProdutoAdmin | null>(null);
+  readonly categoriaEditorAberto = signal(false);
+  readonly salvandoCategoria = signal(false);
+  readonly erroCategoria = signal('');
 
   constructor() {
     this.api.listAdminProducts().subscribe({
@@ -45,8 +49,46 @@ export class Produtos {
   }
 
   novoProduto(): void {
+    this.sucessoCategoria.set('');
     this.produtoEditando.set(null);
     this.editorAberto.set(true);
+  }
+
+  novaCategoria(): void {
+    this.sucessoCategoria.set('');
+    this.erroCategoria.set('');
+    this.categoriaEditorAberto.set(true);
+  }
+
+  cadastrarCategoria(event: SubmitEvent): void {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!(form instanceof HTMLFormElement)) {
+      return;
+    }
+
+    const dados = new FormData(form);
+    const name = String(dados.get('name') ?? '').trim();
+    const description = String(dados.get('description') ?? '').trim();
+    this.erroCategoria.set('');
+    this.salvandoCategoria.set(true);
+
+    this.api.createCategory({
+      name,
+      description: description || null,
+      status: true,
+    }).subscribe({
+      next: (category) => {
+        this.categorias.update((categories) => [...categories, category]);
+        this.sucessoCategoria.set(`Categoria "${category.name}" cadastrada e disponível para produtos.`);
+        this.categoriaEditorAberto.set(false);
+        this.salvandoCategoria.set(false);
+      },
+      error: (error: unknown) => {
+        this.erroCategoria.set(mensagemErroApi(error, 'Não foi possível cadastrar a categoria.'));
+        this.salvandoCategoria.set(false);
+      }
+    });
   }
 
   editarProduto(produto: ProdutoAdmin): void {

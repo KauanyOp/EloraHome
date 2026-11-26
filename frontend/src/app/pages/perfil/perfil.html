@@ -1,0 +1,108 @@
+<main class="pagina-perfil">
+  <header class="perfil-cabecalho">
+    <p>ELORA HOME · MINHA CONTA</p>
+    <h1>Meu perfil</h1>
+    <span>Atualize seus dados e acompanhe seus pedidos.</span>
+    <button class="botao-sair" type="button" aria-label="Sair da conta" title="Sair da conta" (click)="sair()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 17l5-5-5-5M15 12H3" />
+        <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" />
+      </svg>
+    </button>
+  </header>
+
+  @if (carregandoPerfil()) {
+    <p class="perfil-mensagem">Carregando seus dados...</p>
+  } @else if (usuario(); as cliente) {
+    <section class="perfil-card">
+      <h2>Dados pessoais</h2>
+      <form class="perfil-formulario" (submit)="salvar($event)">
+        <label for="perfil-nome">Nome</label>
+        <input id="perfil-nome" name="name" type="text" [value]="cliente.name" autocomplete="name" required>
+
+        <label for="perfil-email">E-mail</label>
+        <input id="perfil-email" name="email" type="email" [value]="cliente.email" autocomplete="email" required>
+        <small>Este será o novo e-mail usado para entrar na sua conta.</small>
+
+        <label for="perfil-telefone">Telefone</label>
+        <input id="perfil-telefone" name="phone" type="tel" [value]="cliente.phone ?? ''" autocomplete="tel">
+
+        <label for="perfil-nascimento">Data de nascimento</label>
+        <input id="perfil-nascimento" name="birth_date" type="date" [value]="cliente.birth_date ?? ''" autocomplete="bday">
+
+        <details class="perfil-endereco">
+          <summary>Endereço de entrega</summary>
+          <div class="perfil-endereco-campos">
+            <label for="perfil-cep">CEP</label>
+            <input id="perfil-cep" name="cep" type="text" [value]="cliente.cep ?? ''" autocomplete="postal-code">
+
+            <label for="perfil-rua">Rua</label>
+            <input id="perfil-rua" name="street" type="text" [value]="cliente.street ?? ''" autocomplete="address-line1">
+
+            <label for="perfil-numero">Número</label>
+            <input id="perfil-numero" name="number" type="text" [value]="cliente.number ?? ''" autocomplete="address-line2">
+
+            <label for="perfil-complemento">Complemento</label>
+            <input id="perfil-complemento" name="complement" type="text" [value]="cliente.complement ?? ''">
+
+            <label for="perfil-bairro">Bairro</label>
+            <input id="perfil-bairro" name="neighborhood" type="text" [value]="cliente.neighborhood ?? ''">
+
+            <label for="perfil-cidade">Cidade</label>
+            <input id="perfil-cidade" name="city" type="text" [value]="cliente.city ?? ''" autocomplete="address-level2">
+
+            <label for="perfil-estado">Estado (UF)</label>
+            <input id="perfil-estado" name="state" type="text" [value]="cliente.state ?? ''" maxlength="2" autocomplete="address-level1">
+          </div>
+        </details>
+
+        @if (erroPerfil()) {
+          <p class="perfil-erro" role="alert">{{ erroPerfil() }}</p>
+        }
+        @if (mensagemSalva()) {
+          <p class="perfil-sucesso" role="status">{{ mensagemSalva() }}</p>
+        }
+        <button type="submit" [disabled]="salvando()">
+          {{ salvando() ? 'Salvando...' : 'Salvar alterações' }}
+        </button>
+      </form>
+    </section>
+  }
+
+  <section class="pedidos-card">
+    <h2>Meus pedidos</h2>
+    @if (erroPedidos()) {
+      <p class="perfil-erro" role="alert">{{ erroPedidos() }}</p>
+    } @else if (carregandoPedidos()) {
+      <p class="perfil-mensagem">Carregando seus pedidos...</p>
+    } @else if (pedidos().length) {
+      <div class="lista-pedidos">
+        @for (pedido of pedidos(); track pedido.id) {
+          <article class="pedido-card">
+            <header>
+              <div>
+                <h3>Pedido #{{ pedido.id }}</h3>
+                <time [attr.datetime]="pedido.created_at">{{ formatarData(pedido.created_at) }}</time>
+              </div>
+              <span class="status-pedido" [class]="'status-pedido status-' + pedido.status">
+                {{ formatarStatus(pedido.status) }}
+              </span>
+            </header>
+            @if (pedido.items?.length) {
+              <ul>
+                @for (item of pedido.items; track item.id) {
+                  <li>{{ item.product?.name ?? 'Produto' }} × {{ item.quantity }}</li>
+                }
+              </ul>
+            }
+            <p class="pedido-total">Total: <strong>{{ formatarPreco(pedido.total) }}</strong></p>
+            <a class="pedido-acompanhar" [routerLink]="['/pedido', pedido.id]">Acompanhar pedido</a>
+          </article>
+        }
+      </div>
+    } @else {
+      <p class="perfil-mensagem">Você ainda não tem pedidos.</p>
+      <a routerLink="/produtos">Explorar produtos</a>
+    }
+  </section>
+</main>

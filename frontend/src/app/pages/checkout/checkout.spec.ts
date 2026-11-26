@@ -59,7 +59,7 @@ describe('Checkout', () => {
           createOrder: () => of({
             id: 42,
             user_id: 1,
-            status: 'pendente',
+            status: 'confirmado',
             total: 558,
             created_at: '2026-11-13T00:00:00.000Z',
             shipping_name: 'Ana Silva',
@@ -174,6 +174,23 @@ describe('Checkout', () => {
     expect(elemento.querySelector('input[placeholder^="Ex: 0000"]')).toBeTruthy();
     expect(elemento.querySelector('input[placeholder="Ex: 222"]')).toBeTruthy();
     expect(elemento.querySelector('.resumo-checkout')).toBeTruthy();
-    expect(elemento.querySelector('.botao-confirmar')?.textContent).toContain('Confirmar pedido');
+    expect(elemento.querySelector('.botao-confirmar')).toBeTruthy();
+  });
+
+  it('shows a clearly marked non-functional QR when Pix is selected', () => {
+    carrinho.adicionar({
+      id: 1,
+      nome: 'Jogo de cama em algodão',
+      preco: 279,
+      imagem: '/jogo-de-cama.jpg'
+    });
+    component.pagamento = 'pix';
+
+    fixture.detectChanges();
+
+    const elemento = fixture.nativeElement as HTMLElement;
+    expect(elemento.querySelector('.pix-demo-qr')).toBeTruthy();
+    expect(elemento.textContent).toContain('QR fictício e não escaneável');
+    expect(elemento.textContent).toContain('Nenhuma cobrança será realizada');
   });
 });

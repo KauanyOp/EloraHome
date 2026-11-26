@@ -15,6 +15,22 @@
         <input type="text" name="nome" [(ngModel)]="dados.nome" required>
       </label>
 
+      <label>
+        <span>Imagem do produto</span>
+        <select name="imagem" [(ngModel)]="dados.imagem" required>
+          <option [ngValue]="null" disabled>Selecione uma imagem</option>
+          @for (imagem of imagensDisponiveis; track imagem.caminho) {
+            <option [value]="imagem.caminho">{{ imagem.nome }}</option>
+          }
+        </select>
+      </label>
+      @if (dados.imagem) {
+        <div class="previa-imagem">
+          <img [src]="dados.imagem" [alt]="dados.nome || imagemSelecionada?.nome || 'Prévia da imagem do produto'">
+          <span>{{ imagemSelecionada?.nome }}</span>
+        </div>
+      }
+
       <div class="campos-modal-grade">
         <label>
           <span>Categoria</span>

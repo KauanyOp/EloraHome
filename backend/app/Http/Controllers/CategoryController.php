@@ -23,6 +23,8 @@ class CategoryController extends Controller
             'name' => ['required', 'string', 'max:255', 'unique:categories,name'],
             'description' => ['nullable', 'string'],
             'status' => ['sometimes', 'boolean'],
+        ], [
+            'name.unique' => 'Já existe uma categoria com esse nome.',
         ]);
 
         $category = Category::create($validated);

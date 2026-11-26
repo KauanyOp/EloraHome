@@ -19,6 +19,7 @@ Route::middleware(['auth:sanctum', 'active', 'admin'])->get('admin/products', [P
 
 Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::get('auth/me', [ApiAuthController::class, 'me']);
+    Route::patch('auth/me', [ApiAuthController::class, 'updateMe']);
     Route::post('auth/logout', [ApiAuthController::class, 'logout']);
     Route::get('cart', [CartController::class, 'show']);
     Route::post('cart/items', [CartController::class, 'addItem']);
@@ -33,7 +34,8 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
 Route::middleware(['auth:sanctum', 'active', 'admin'])->group(function () {
     Route::apiResource('categories', CategoryController::class)->except(['index']);
     Route::apiResource('products', ProductController::class)->except(['index', 'show']);
-    Route::apiResource('users', UserController::class);
+    Route::get('users', [UserController::class, 'index']);
+    Route::patch('users/{user}', [UserController::class, 'update']);
     Route::get('orders', [OrderController::class, 'index']);
     Route::patch('orders/{order}', [OrderController::class, 'update']);
     Route::delete('orders/{order}', [OrderController::class, 'destroy']);

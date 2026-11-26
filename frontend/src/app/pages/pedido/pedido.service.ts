@@ -17,7 +17,9 @@ export interface DadosEntrega {
 export type FormaPagamento = 'cartao' | 'pix';
 
 export interface PedidoConfirmado {
+  id: number;
   codigo: string;
+  status: ApiOrder['status'];
   criadoEm: string;
   cliente: DadosEntrega;
   itens: ItemCarrinho[];
@@ -28,25 +30,6 @@ export interface PedidoConfirmado {
 @Injectable({ providedIn: 'root' })
 export class PedidoService {
   readonly atual = signal<PedidoConfirmado | null>(null);
-
-  criar(
-    cliente: DadosEntrega,
-    itens: ItemCarrinho[],
-    total: number,
-    pagamento: FormaPagamento
-  ): PedidoConfirmado {
-    const pedido: PedidoConfirmado = {
-      codigo: `EL-${Date.now().toString(36).toUpperCase()}`,
-      criadoEm: new Date().toISOString(),
-      cliente: { ...cliente },
-      itens: itens.map((item) => ({ ...item })),
-      total,
-      pagamento
-    };
-
-    this.atual.set(pedido);
-    return pedido;
-  }
 
   criarDaApi(order: ApiOrder): PedidoConfirmado {
     const cliente: DadosEntrega = {
@@ -69,7 +52,9 @@ export class PedidoService {
     }));
 
     const pedido: PedidoConfirmado = {
-      codigo: `EL-${order.id}`,
+      id: order.id,
+      codigo: `#${order.id}`,
+      status: order.status,
       criadoEm: order.created_at,
       cliente,
       itens,

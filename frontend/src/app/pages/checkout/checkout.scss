@@ -139,6 +139,37 @@
   line-height: 1.45;
 }
 
+.pix-demonstracao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #e3e5e0;
+  border-radius: 5px;
+  background: #fafbf9;
+}
+
+.pix-demo-qr {
+  width: 92px;
+  height: 92px;
+  flex: 0 0 92px;
+  border: 1px solid #e3e5e0;
+  border-radius: 3px;
+}
+
+.pix-demonstracao strong {
+  color: #344e41;
+  font-size: 9px;
+}
+
+.pix-demonstracao p {
+  margin: 5px 0 0;
+  color: #858980;
+  font-size: 8px;
+  line-height: 1.45;
+}
+
 .resumo-coluna {
   display: grid;
   gap: 13px;

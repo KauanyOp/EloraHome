@@ -24,18 +24,6 @@
   font-weight: 600;
 }
 
-.avatar-admin {
-  display: grid;
-  width: 25px;
-  height: 25px;
-  place-items: center;
-  border-radius: 50%;
-  background: #dce5dc;
-  color: #344e41;
-  font-size: 10px;
-  font-weight: 600;
-}
-
 .pedidos-admin-card {
   overflow: hidden;
   border: 1px solid #e2e6df;
@@ -134,7 +122,8 @@
   font-size: 7px;
 }
 
-.status-pedido.em-trânsito {
+.status-pedido.em-preparacao,
+.status-pedido.em-transito {
   background: #edf2f7;
   color: #52718d;
 }

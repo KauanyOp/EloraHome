@@ -3,7 +3,7 @@ import { StoreApiService } from '../../core/store-api.service';
 import type { ApiOrder } from '../../core/api.models';
 import { mensagemErroApi } from '../../core/api-error';
 
-type StatusPedido = 'Aguardando' | 'Em trânsito' | 'Entregue' | 'Cancelado';
+type StatusPedido = 'Confirmado' | 'Em preparação' | 'Em trânsito' | 'Entregue' | 'Cancelado';
 
 interface PedidoAdmin {
   id: number;
@@ -26,7 +26,7 @@ export class Pedidos {
   private readonly api = inject(StoreApiService);
   readonly pedidos = signal<PedidoAdmin[]>([]);
   readonly erro = signal('');
-  readonly filtros = ['Todos', 'Aguardando', 'Em trânsito', 'Entregue', 'Cancelado'] as const;
+  readonly filtros = ['Todos', 'Confirmado', 'Em preparação', 'Em trânsito', 'Entregue', 'Cancelado'] as const;
   readonly filtroAtivo = signal<string>('Todos');
   readonly busca = signal('');
   readonly pedidoSelecionado = signal<PedidoAdmin | null>(null);
@@ -63,7 +63,7 @@ export class Pedidos {
     }
 
     const valor = elemento.value;
-    const status = (['Aguardando', 'Em trânsito', 'Entregue', 'Cancelado'] as const)
+    const status = (['Confirmado', 'Em preparação', 'Em trânsito', 'Entregue', 'Cancelado'] as const)
       .find((opcao) => opcao === valor);
 
     if (!status) {
@@ -71,7 +71,8 @@ export class Pedidos {
     }
 
     const apiStatusByUi: Record<StatusPedido, ApiOrder['status']> = {
-      Aguardando: 'pendente',
+      Confirmado: 'confirmado',
+      'Em preparação': 'preparacao',
       'Em trânsito': 'enviado',
       Entregue: 'entregue',
       Cancelado: 'cancelado'
@@ -105,10 +106,18 @@ export class Pedidos {
     }).format(valor);
   }
 
+  classeStatus(status: StatusPedido): string {
+    return status.normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase('pt-BR')
+      .replace(/\s+/g, '-');
+  }
+
   private mapOrder(order: ApiOrder): PedidoAdmin {
     const statusByApi: Record<ApiOrder['status'], StatusPedido> = {
-      pendente: 'Aguardando',
-      confirmado: 'Aguardando',
+      pendente: 'Confirmado',
+      confirmado: 'Confirmado',
+      preparacao: 'Em preparação',
       enviado: 'Em trânsito',
       entregue: 'Entregue',
       cancelado: 'Cancelado'
@@ -116,7 +125,7 @@ export class Pedidos {
     const status = statusByApi[order.status];
     return {
       id: order.id,
-      codigo: `#EL-${order.id}`,
+      codigo: `#${order.id}`,
       cliente: order.shipping_name ?? order.user?.name ?? 'Cliente',
       email: order.shipping_email ?? order.user?.email ?? '',
       data: new Intl.DateTimeFormat('pt-BR').format(new Date(order.created_at)),

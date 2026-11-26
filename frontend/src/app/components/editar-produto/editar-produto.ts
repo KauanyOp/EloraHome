@@ -18,6 +18,11 @@ interface CategoriaOpcao {
   name: string;
 }
 
+interface ImagemOpcao {
+  caminho: string;
+  nome: string;
+}
+
 @Component({
   imports: [FormsModule],
   selector: 'app-editar-produto',
@@ -29,8 +34,26 @@ export class EditarProduto implements OnChanges {
   readonly categorias = input<CategoriaOpcao[]>([]);
   readonly salvo = output<ProdutoAdmin>();
   readonly cancelar = output<void>();
+  readonly imagensDisponiveis: ImagemOpcao[] = [
+    { caminho: '/img/produtos/jogo-de-cama.png', nome: 'Jogo de cama' },
+    { caminho: '/img/produtos/Kit-talheres.jpg', nome: 'Kit de talheres' },
+    { caminho: '/img/produtos/Almofadas.jpg', nome: 'Almofadas' },
+    { caminho: '/img/produtos/Jogo-de-cama-verde.jpg', nome: 'Jogo de cama verde' },
+    { caminho: '/img/produtos/Toalhas-banho.jpg', nome: 'Toalhas de banho' },
+    { caminho: '/img/produtos/Cesta-organizadora.jpg', nome: 'Cesto organizador' },
+    { caminho: '/img/produtos/Jogo-de-xicaras.jpg', nome: 'Jogo de xícaras' },
+    { caminho: '/img/produtos/Espelho-banheiro.jpg', nome: 'Espelho para banheiro' },
+    { caminho: '/img/produtos/Coberta-azul.jpg', nome: 'Cobertor azul' },
+    { caminho: '/img/produtos/Vasos-decorativos.jpg', nome: 'Vasos decorativos' },
+    { caminho: '/img/produtos/Quadro-decorativos.jpg', nome: 'Quadros decorativos' },
+    { caminho: '/img/produtos/Tapetes-banheiro.jpg', nome: 'Tapetes para banho' },
+  ];
 
   dados: ProdutoAdmin = this.dadosVazios();
+
+  get imagemSelecionada(): ImagemOpcao | undefined {
+    return this.imagensDisponiveis.find((imagem) => imagem.caminho === this.dados.imagem);
+  }
 
   ngOnChanges(): void {
     const produto = this.produto();
