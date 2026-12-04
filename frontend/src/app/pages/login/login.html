@@ -11,6 +11,7 @@
     <input id="senha-login" type="password" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
 
     <button type="submit">Entrar</button>
+    <a class="login-esqueci-senha" routerLink="/esqueci-senha">Esqueci minha senha</a>
     @if (aviso()) {
       <p class="aviso-login" role="status">{{ aviso() }}</p>
     }

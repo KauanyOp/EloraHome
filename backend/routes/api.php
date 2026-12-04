@@ -10,6 +10,8 @@ use App\Http\Controllers\CartController;
 
 Route::post('auth/register', [ApiAuthController::class, 'register'])->middleware('throttle:6,1');
 Route::post('auth/login', [ApiAuthController::class, 'login'])->middleware('throttle:6,1');
+Route::post('auth/forgot-password', [ApiAuthController::class, 'forgotPassword'])->middleware('throttle:3,1');
+Route::post('support/contact', [ApiAuthController::class, 'contact'])->middleware('throttle:5,1');
 
 Route::get('categories', [CategoryController::class, 'index']);
 Route::get('products', [ProductController::class, 'index']);

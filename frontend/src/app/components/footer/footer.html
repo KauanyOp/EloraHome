@@ -19,10 +19,65 @@
   <div class="rodape-coluna">
     <h3>Suporte</h3>
     <ul>
-      <li><a href="#">FAQ</a></li>
-      <li><a href="#">Trocas</a></li>
-      <li><a href="#">Contato</a></li>
+      <li><button type="button" class="rodape-contato" (click)="abrirContato()">Contato</button></li>
+      <li><a routerLink="/perfil">Meus pedidos</a></li>
     </ul>
   </div>
 
 </footer>
+
+@if (contatoAberto()) {
+  <div class="contato-fundo" role="presentation" (click)="fecharContato()">
+    <section class="contato-popup" role="dialog" aria-modal="true" aria-labelledby="titulo-contato" (click)="$event.stopPropagation()">
+      <header class="contato-cabecalho">
+        <div>
+          <p>ELORA HOME</p>
+          <h2 id="titulo-contato">Contato</h2>
+        </div>
+        <button type="button" class="contato-fechar" aria-label="Fechar" (click)="fecharContato()">×</button>
+      </header>
+
+      @if (sucesso()) {
+        <p class="contato-sucesso" role="status">{{ mensagem() }}</p>
+        <button type="button" class="contato-enviar" (click)="fecharContato()">Fechar</button>
+      } @else {
+        <form (submit)="enviarContato($event)">
+          <label>
+            <span>Nome</span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+
+          <label>
+            <span>E-mail</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+
+          <label>
+            <span>Assunto</span>
+            <select name="subject" required>
+              <option value="" disabled selected>Selecione</option>
+              <option value="Pedido">Pedido</option>
+              <option value="Entrega">Entrega</option>
+              <option value="Produto">Produto</option>
+              <option value="Conta">Conta</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Mensagem</span>
+            <textarea name="message" rows="4" minlength="10" maxlength="2000" required></textarea>
+          </label>
+
+          <button type="submit" class="contato-enviar" [disabled]="enviando()">
+            {{ enviando() ? 'Enviando...' : 'Enviar mensagem' }}
+          </button>
+
+          @if (mensagem()) {
+            <p class="contato-aviso" role="status">{{ mensagem() }}</p>
+          }
+        </form>
+      }
+    </section>
+  </div>
+}

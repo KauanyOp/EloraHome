@@ -1,0 +1,33 @@
+<section class="cartao-recuperacao">
+  <p class="recuperacao-marca">ELORA HOME</p>
+  <h1>Esqueci minha senha</h1>
+
+  @if (!sucesso()) {
+    <p class="recuperacao-introducao">Confirme seus dados e escolha uma nova senha.</p>
+    <form (submit)="enviar($event)">
+      <label for="email-recuperacao">E-mail</label>
+      <input id="email-recuperacao" type="email" name="email" placeholder="seu@email.com" autocomplete="email" required>
+
+      <label for="telefone-recuperacao">Telefone</label>
+      <input id="telefone-recuperacao" type="tel" name="phone" placeholder="(11) 99999-9999" autocomplete="tel" required>
+
+      <label for="nova-senha-recuperacao">Nova senha</label>
+      <input id="nova-senha-recuperacao" type="password" name="password" autocomplete="new-password" minlength="8" required>
+
+      <label for="confirmar-senha-recuperacao">Confirmar nova senha</label>
+      <input id="confirmar-senha-recuperacao" type="password" name="password_confirmation" autocomplete="new-password" minlength="8" required>
+
+      <button type="submit" [disabled]="enviando()">
+        {{ enviando() ? 'Redefinindo...' : 'Trocar senha' }}
+      </button>
+    </form>
+  } @else {
+    <p class="recuperacao-sucesso" role="status">{{ avisos() }}</p>
+  }
+
+  @if (avisos() && !sucesso()) {
+    <p class="recuperacao-aviso" role="status">{{ avisos() }}</p>
+  }
+
+  <a class="recuperacao-voltar" routerLink="/login">Voltar ao login</a>
+</section>

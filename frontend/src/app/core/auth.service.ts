@@ -40,6 +40,15 @@ export class AuthService {
       .pipe(tap((response) => this.setSession(response)));
   }
 
+  forgotPassword(email: string, phone: string, password: string, passwordConfirmation: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.baseUrl}/auth/forgot-password`, {
+      email,
+      phone,
+      password,
+      password_confirmation: passwordConfirmation,
+    });
+  }
+
   register(payload: CadastroPayload): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.baseUrl}/auth/register`, payload)
       .pipe(tap((response) => this.setSession(response)));
