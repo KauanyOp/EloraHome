@@ -1,6 +1,6 @@
-# 🏡 ELORA | E-commerce de Casa & Decoração
+# 🏡 ELORA HOME | E-commerce de Casa & Decoração
 
-O **ELORA** é uma plataforma web de e-commerce desenvolvida para a comercialização de produtos de casa e decoração, proporcionando uma experiência de compra prática, intuitiva e visualmente agradável.
+O **ELORA HOME** é uma plataforma web de e-commerce desenvolvida para a comercialização de produtos de casa e decoração, proporcionando uma experiência de compra prática, intuitiva e visualmente agradável.
 
 O sistema foi desenvolvido como **Projeto Integrador**, simulando um ambiente real de comércio eletrônico e aplicando conceitos de desenvolvimento web, integração entre front-end e back-end, experiência do usuário (UX) e organização de sistemas.
 
